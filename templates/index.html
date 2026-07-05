@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>AI Medical Diagnosis Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🩺 AI Medical Diagnosis Assistant</h1>
+
+    <form method="POST">
+
+        <label><b>Enter Symptoms (comma separated)</b></label><br><br>
+
+        <input
+            type="text"
+            name="symptoms"
+            placeholder="Example: itching, skin_rash, nodal_skin_eruptions"
+            required>
+
+        <br><br>
+
+        <button type="submit">Predict Disease</button>
+
+    </form>
+
+    {% if prediction %}
+
+    <div class="result-card">
+
+        <h2>🩺 Predicted Disease</h2>
+        <p><strong>{{ prediction }}</strong></p>
+
+        <h2>📖 Disease Description</h2>
+        <p>{{ description }}</p>
+
+        <h2>💊 Recommended Medication</h2>
+        <p>{{ medicine }}</p>
+
+        <h2>🥗 Recommended Diet</h2>
+        <p>{{ diet }}</p>
+
+        <h2>✅ Precautions</h2>
+
+        <ul>
+            {% for precaution in precautions %}
+                <li>{{ precaution }}</li>
+            {% endfor %}
+        </ul>
+
+        <div class="disclaimer">
+            <h3>⚠ Disclaimer</h3>
+            <p>
+                This AI Medical Diagnosis Assistant provides predictions for
+                educational purposes only. It is not a substitute for
+                professional medical advice, diagnosis, or treatment.
+                Always consult a qualified healthcare professional before
+                taking any medication or making health-related decisions.
+            </p>
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
